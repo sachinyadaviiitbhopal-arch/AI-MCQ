@@ -15,13 +15,13 @@ const tryParseJson = (text: string) => {
 
 export async function generateQuizFromGemini(apiKey: string, model: string, topic: string, numQuestions = 5, difficulty = "moderate", maxAttempts = 3) {
   const ai = new GoogleGenAI({ apiKey });
-  
+
   const difficultyInstructions = {
     easy: "Keep questions straightforward and basic. Focus on fundamental concepts and common knowledge.",
     moderate: "Make questions moderately challenging. Include some deeper understanding and application of concepts.",
     hard: "Create advanced questions requiring critical thinking, analysis, and detailed knowledge. Include tricky scenarios."
   };
-  
+
   const prompt = `Generate ${numQuestions} multiple-choice questions about "${topic}".
 
 DIFFICULTY LEVEL: ${difficulty.toUpperCase()}
@@ -52,7 +52,7 @@ Requirements:
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: model,
         contents: prompt,
       });
 
@@ -87,7 +87,7 @@ Requirements:
 
 export async function generateFeedbackFromGemini(apiKey: string, model: string, topic: string, score: number, total: number, maxAttempts = 3) {
   const ai = new GoogleGenAI({ apiKey });
-  
+
   const percentage = Math.round((score / total) * 100);
   const prompt = `Student scored ${score}/${total} (${percentage}%) on a "${topic}" quiz.
 
@@ -103,7 +103,7 @@ Provide 2-4 helpful tips based on their score.`;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: model,
         contents: prompt,
       });
 

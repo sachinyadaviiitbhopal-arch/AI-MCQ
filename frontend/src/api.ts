@@ -1,6 +1,19 @@
 import axios from "axios";
 
-const API_BASE = (import.meta.env.VITE_API_BASE as string) ?? "http://localhost:5000/api/quiz";
+const getApiBase = () => {
+  let url = (import.meta.env.VITE_API_BASE as string) ?? "http://localhost:5000/api/quiz";
+  // Remove trailing slash if present
+  if (url.endsWith("/")) {
+    url = url.slice(0, -1);
+  }
+  // Append path if not present
+  if (!url.endsWith("/api/quiz")) {
+    url = `${url}/api/quiz`;
+  }
+  return url;
+};
+
+const API_BASE = getApiBase();
 
 interface QuizQuestion {
   id: string;
